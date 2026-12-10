@@ -1,0 +1,6 @@
+{
+  "name": "Hikers",
+  "description": "Intercity ride-sharing app connecting passengers and drivers across towns in Zambia with ordered route matching and mutual booking confirmation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

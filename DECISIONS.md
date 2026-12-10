@@ -1,0 +1,6 @@
+# Hikers — Architectural Decisions (DECISIONS.md)
+
+1. **ADR-001 — Firebase Auth + Cloud Firestore as Cloud Backend**: Provisioned via AI Studio Firebase RPC (`ai-studio-android-hikers-...` enterprise Firestore database) to deliver real multi-user cloud persistence, Google Sign-In via Jetpack Credential Manager, atomic seat transactions, and zero-trust security rules within the AI Studio Android runtime without mock data.
+2. **ADR-002 — Split PII & Gated Contact Subcollection**: Separated private user details (`/users/{uid}`) and post-confirmation booking contacts (`/bookings/{bookingId}/contacts/{uid}`) from public `/trips` and `/ride_requests` so Firestore rules enforce contact confidentiality until `CONFIRMED` or `COMPLETED`.
+3. **ADR-003 — Ordered Stop Arrays on Trips**: Stored `stopIds` and `stopNames` as ordered lists on `/trips` alongside `whereEqualTo("status", "ACTIVE")` so the matching engine verifies forward intermediate stop order (`pickupIdx < destIdx`) consistently.
+4. **ADR-004 — Honest Verification Labels**: Because no SMS OTP gateway or physical vehicle inspection service is connected in v1, `phoneVerified` stays `false` and the UI clearly displays phone status without overclaiming identity or vehicle verification.

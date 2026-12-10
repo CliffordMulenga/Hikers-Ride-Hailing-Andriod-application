@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar" />
+
+    <style name="Theme.Hikers.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/hikers_splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_hikers_splash_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.MyApplication</item>
+    </style>
+</resources>

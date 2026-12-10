@@ -1,0 +1,346 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account profile and emergency safety contact details owned strictly by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "phoneVerified": { "type": "boolean" },
+        "preferredMode": { "type": "string", "enum": ["PASSENGER", "DRIVER"] },
+        "homeTownId": { "type": "string" },
+        "emergencyContactName": { "type": "string" },
+        "emergencyContactPhone": { "type": "string" },
+        "emergencyContactRelation": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "fullName", "phoneNumber", "phoneVerified", "preferredMode", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII public trust summary for drivers and passengers (excludes phone number and email).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "bio": { "type": "string" },
+        "hasPhoneOnFile": { "type": "boolean" },
+        "ratingTotal": { "type": "integer" },
+        "ratingCount": { "type": "integer" },
+        "completedJourneys": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "hasPhoneOnFile", "ratingTotal", "ratingCount", "completedJourneys", "createdAt", "updatedAt"]
+    },
+    "UserBlock": {
+      "title": "UserBlock",
+      "description": "Blocking relationship created by a user to hide another user's listings.",
+      "type": "object",
+      "properties": {
+        "blockerId": { "type": "string" },
+        "blockedUserId": { "type": "string" },
+        "blockedUserName": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockerId", "blockedUserId", "blockedUserName", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Persistent booking lifecycle notification delivered to a user's inbox.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "NEW_BOOKING_REQUEST",
+            "BOOKING_ACCEPTED",
+            "BOOKING_REJECTED",
+            "DRIVER_SEAT_OFFER",
+            "OFFER_ACCEPTED",
+            "CONFIRMATION_REQUIRED",
+            "BOOKING_CONFIRMED",
+            "BOOKING_CANCELLED",
+            "BOOKING_COMPLETED"
+          ]
+        },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "tripId": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "type", "title", "body", "readFlag", "createdAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Driver vehicle record separated from user profile to support multiple vehicles.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "registrationNumber": { "type": "string" },
+        "make": { "type": "string" },
+        "model": { "type": "string" },
+        "color": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["SEDAN", "SUV", "MINIBUS", "PICKUP", "HATCHBACK"] },
+        "passengerCapacity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverId", "registrationNumber", "make", "model", "color", "vehicleType", "passengerCapacity", "createdAt", "updatedAt"]
+    },
+    "Trip": {
+      "title": "Trip",
+      "description": "Published driver intercity journey with ordered route stops.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "driverHasPhone": { "type": "boolean" },
+        "driverRatingAvg": { "type": "number" },
+        "driverRatingCount": { "type": "integer" },
+        "vehicleId": { "type": "string" },
+        "vehicleSummary": { "type": "string" },
+        "originId": { "type": "string" },
+        "originName": { "type": "string" },
+        "destinationId": { "type": "string" },
+        "destinationName": { "type": "string" },
+        "stopIds": { "type": "array" },
+        "stopNames": { "type": "array" },
+        "departureDate": { "type": "string" },
+        "departureTime": { "type": "string" },
+        "totalSeats": { "type": "integer" },
+        "availableSeats": { "type": "integer" },
+        "pricePerSeatZmw": { "type": "integer" },
+        "luggagePolicy": { "type": "string" },
+        "smokingAllowed": { "type": "boolean" },
+        "petsAllowed": { "type": "boolean" },
+        "additionalNotes": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "CANCELLED"] },
+        "cancellationStatus": { "type": "string", "enum": ["NONE", "IN_PROGRESS", "COMPLETED"] },
+        "completionStatus": { "type": "string", "enum": ["NONE", "IN_PROGRESS", "COMPLETED"] },
+        "driverJourneyStatsCounted": { "type": "boolean" },
+        "cancelledBy": { "type": "string" },
+        "cancellationReason": { "type": "string" },
+        "cancelledAt": { "type": "string", "format": "date-time" },
+        "cancellationCompletedAt": { "type": "string", "format": "date-time" },
+        "completedBy": { "type": "string" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "completionCompletedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "driverId", "driverName", "driverHasPhone", "driverRatingAvg", "driverRatingCount",
+        "vehicleId", "vehicleSummary", "originId", "originName", "destinationId", "destinationName",
+        "stopIds", "stopNames", "departureDate", "departureTime", "totalSeats", "availableSeats",
+        "pricePerSeatZmw", "smokingAllowed", "petsAllowed", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "RideRequest": {
+      "title": "RideRequest",
+      "description": "Passenger intercity transport request supporting scheduled and leaving-now preferences.",
+      "type": "object",
+      "properties": {
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "passengerHasPhone": { "type": "boolean" },
+        "pickupId": { "type": "string" },
+        "pickupName": { "type": "string" },
+        "destinationId": { "type": "string" },
+        "destinationName": { "type": "string" },
+        "travelDate": { "type": "string" },
+        "departurePreference": { "type": "string", "enum": ["SCHEDULED", "LEAVING_NOW"] },
+        "preferredTime": { "type": "string" },
+        "seatsNeeded": { "type": "integer" },
+        "luggageDetails": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "MATCHED", "CANCELLED", "EXPIRED"] },
+        "matchedBookingId": { "type": "string" },
+        "expiresAtMillis": { "type": "integer" },
+        "cancelledAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "passengerId", "passengerName", "passengerHasPhone", "pickupId", "pickupName",
+        "destinationId", "destinationName", "travelDate", "departurePreference", "preferredTime",
+        "seatsNeeded", "status", "expiresAtMillis", "createdAt", "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Two-way mutual confirmation booking record between a driver and passenger.",
+      "type": "object",
+      "properties": {
+        "tripId": { "type": "string" },
+        "rideRequestId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "passengerName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "pickupId": { "type": "string" },
+        "pickupName": { "type": "string" },
+        "destinationId": { "type": "string" },
+        "destinationName": { "type": "string" },
+        "departureDate": { "type": "string" },
+        "departureTime": { "type": "string" },
+        "vehicleSummary": { "type": "string" },
+        "seatsReserved": { "type": "integer" },
+        "pricePerSeatZmw": { "type": "integer" },
+        "initiatedBy": { "type": "string", "enum": ["PASSENGER", "DRIVER"] },
+        "awaitingParty": { "type": "string", "enum": ["DRIVER", "PASSENGER", "NONE"] },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING_DRIVER", "PENDING_PASSENGER", "CONFIRMED", "REJECTED", "CANCELLED", "EXPIRED", "COMPLETED", "DISPUTED"]
+        },
+        "reservationExpiresAtMillis": { "type": "integer" },
+        "notes": { "type": "string" },
+        "lockIds": { "type": "array" },
+        "passengerStatsCounted": { "type": "boolean" },
+        "confirmedAt": { "type": "string", "format": "date-time" },
+        "rejectedBy": { "type": "string" },
+        "rejectedAt": { "type": "string", "format": "date-time" },
+        "cancelledBy": { "type": "string" },
+        "cancellationReason": { "type": "string" },
+        "cancelledAt": { "type": "string", "format": "date-time" },
+        "expiredAt": { "type": "string", "format": "date-time" },
+        "completedBy": { "type": "string" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "disputedBy": { "type": "string" },
+        "disputeReason": { "type": "string" },
+        "disputedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tripId", "driverId", "driverName", "passengerId", "passengerName", "participantUids",
+        "pickupId", "pickupName", "destinationId", "destinationName", "departureDate", "departureTime",
+        "vehicleSummary", "seatsReserved", "pricePerSeatZmw", "initiatedBy", "awaitingParty",
+        "status", "reservationExpiresAtMillis", "createdAt", "updatedAt"
+      ]
+    },
+    "BookingContact": {
+      "title": "BookingContact",
+      "description": "Participant contact information revealed strictly after booking reaches CONFIRMED or COMPLETED.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "ownerId", "displayName", "phoneNumber", "participantUids", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Journey rating and feedback permitted only after a booking is COMPLETED.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "reviewerId": { "type": "string" },
+        "revieweeId": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "roleReviewed": { "type": "string", "enum": ["DRIVER", "PASSENGER"] },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "publicVisible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "reviewerId", "revieweeId", "reviewerName", "roleReviewed", "rating", "comment", "publicVisible", "createdAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "Safety or conduct report submitted by a user.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reportedUserId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "reason": { "type": "string", "enum": ["NO_SHOW", "UNSAFE_DRIVING", "HARASSMENT", "INACCURATE_VEHICLE", "OTHER"] },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reportedUserId", "reason", "details", "status", "createdAt"]
+    },
+    "BookingLock": {
+      "title": "BookingLock",
+      "description": "Server-only active reservation lock preventing duplicate active bookings per trip and passenger.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string" },
+        "tripId": { "type": "string" },
+        "rideRequestId": { "type": "string" },
+        "passengerId": { "type": "string" },
+        "driverId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingId", "tripId", "passengerId", "driverId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user profile and emergency contact record."
+    },
+    "/users/{userId}/blocks/{blockedUserId}": {
+      "schema": { "$ref": "#/entities/UserBlock" },
+      "description": "Users blocked by this account."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Persistent booking lifecycle notifications for this user."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII public driver and passenger profile card."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Driver vehicles."
+    },
+    "/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/Trip" },
+      "description": "Published intercity driver trips with ordered stops."
+    },
+    "/ride_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/RideRequest" },
+      "description": "Published passenger ride requests."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Mutual confirmation bookings between driver and passenger."
+    },
+    "/bookings/{bookingId}/contacts/{contactOwnerId}": {
+      "schema": { "$ref": "#/entities/BookingContact" },
+      "description": "Contact exchange gated behind CONFIRMED or COMPLETED booking status."
+    },
+    "/booking_locks/{lockId}": {
+      "schema": { "$ref": "#/entities/BookingLock" },
+      "description": "Server-only active booking lock collection."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Reviews submitted after completed bookings."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "Safety and conduct reports."
+    }
+  }
+}

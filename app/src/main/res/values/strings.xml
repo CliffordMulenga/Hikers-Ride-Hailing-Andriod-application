@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Hikers</string>
+    <string name="auth_badge_zambia">ZAMBIA INTERCITY</string>
+    <string name="auth_tagline">Structured ride-sharing along Zambia\'s intercity highways</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="cd_hikers_logo">Hikers logo</string>
+    <string name="get_started_welcome_prefix">Welcome to </string>
+    <string name="get_started_country_code">+260</string>
+    <string name="get_started_country_zambia">Zambia (+260)</string>
+    <string name="get_started_phone_placeholder">977 654 321</string>
+    <string name="get_started_cta">GET Started</string>
+    <string name="get_started_or">or</string>
+    <string name="get_started_invalid_phone">Enter a valid Zambian mobile number (e.g. 977 654 321).</string>
+    <string name="cd_get_started_car">Top-down Hikers car illustration</string>
+    <string name="cd_select_country_code">Select country code</string>
+</resources>

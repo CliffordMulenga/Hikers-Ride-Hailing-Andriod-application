@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-hikers-1e76b7d8-3e4f-4640-80e7-4ba5fc53bf07</string>
+    <string name="firebase_functions_region" translatable="false">europe-west1</string>
+</resources>
